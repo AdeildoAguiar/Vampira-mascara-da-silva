@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vampiro: A Máscara — Criador de Ficha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ═══════════════════════════════════════
+       CONTEÚDO PRINCIPAL
+  ═══════════════════════════════════════ -->
+  <div class="main">
+
+    <!-- CABEÇALHO -->
+    <div class="header">
+      <span class="header-symbol">🩸</span>
+      <h1>
+        Vampiro: A Máscara
+        <span class="header-subtitle">Edição de 20º Aniversário</span>
+      </h1>
+      <p>Criador de Ficha de Personagem</p>
+    </div>
+
+    <!-- BARRA DE PROGRESSO -->
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:20%"></div>
+    </div>
+
+    <!-- NAVEGAÇÃO POR PASSOS -->
+    <div class="steps-nav">
+      <button class="step-btn active" onclick="goStep(1,this)" id="stepBtn1"><span class="step-num">①</span>Conceito</button>
+      <button class="step-btn" onclick="goStep(2,this)" id="stepBtn2"><span class="step-num">②</span>Atributos</button>
+      <button class="step-btn" onclick="goStep(3,this)" id="stepBtn3"><span class="step-num">③</span>Habilidades</button>
+      <button class="step-btn" onclick="goStep(4,this)" id="stepBtn4"><span class="step-num">④</span>Vantagens</button>
+      <button class="step-btn" onclick="goStep(5,this)" id="stepBtn5"><span class="step-num">⑤</span>Toques Finais</button>
+      <button class="step-btn" onclick="goStep(6,this)" id="stepBtn6"><span class="step-num">📋</span>Ficha Final</button>
+    </div>
+
+    <!-- ─── PASSO 1: CONCEITO ─── -->
+    <div class="section active" id="step1">
+      <div class="section-title">Passo 1 — Conceito do Personagem</div>
+      <div class="helper-tip">
+        O conceito é quem seu personagem era <strong>antes de ser Abraçado</strong>. Nome, ocupação, personalidade.
+        Escolha também seu Clã — ele define suas Disciplinas nativas e fraqueza.
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Nome do Personagem</label>
+          <input type="text" id="charName" placeholder="Ex: Marco Antunes" oninput="updateSidebar()">
+        </div>
+        <div class="field">
+          <label>Jogador</label>
+          <input type="text" id="playerName" placeholder="Seu nome">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Conceito (ocupação em vida)</label>
+          <select id="charConcept" onchange="updateSidebar()">
+            <option value="">— Selecione —</option>
+            <option>Artista (músico, ator, artista plástico)</option>
+            <option>Criminoso (mafioso, traficante, ladrão)</option>
+            <option>Investigador (detetive, policial, agente)</option>
+            <option>Intelectual (escritor, cientista, filósofo)</option>
+            <option>Político (juiz, assessor, conselheiro)</option>
+            <option>Profissional (médico, engenheiro, advogado)</option>
+            <option>Repórter (jornalista, blogueiro)</option>
+            <option>Soldado (guarda-costas, militar, assassino)</option>
+            <option>Socialite (celebridade, influencer)</option>
+            <option>Trabalhador (operário, motorista, fazendeiro)</option>
+            <option>Errante (vagabundo, nômade, drogado)</option>
+            <option>Criança (jovem, pária, fugitivo)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Geração</label>
+          <select id="charGen">
+            <option value="13">13ª (novato)</option>
+            <option value="12">12ª</option>
+            <option value="11">11ª</option>
+            <option value="10">10ª</option>
+            <option value="9">9ª (experiente)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Natureza (eu real)</label>
+          <select id="charNature">
+            <option value="">— Selecione —</option>
+            <option>Arquiteto — constrói algo de valor</option>
+            <option>Autocrata — precisa de controle</option>
+            <option>Bon Vivant — a vida é prazer</option>
+            <option>Caçador de Emoções — a corrida importa</option>
+            <option>Capitão — você cuida dos seus</option>
+            <option>Celebrante — sua causa traz alegria</option>
+            <option>Cientista — tudo é um enigma</option>
+            <option>Conformista — segue e observa</option>
+            <option>Diretor — supervisiona o que deve ser feito</option>
+            <option>Fanático — a causa é tudo</option>
+            <option>Galante — você é o show</option>
+            <option>Guru — convincente espiritualmente</option>
+            <option>Idealista — acredita em algo maior</option>
+            <option>Juiz — seu julgamento melhora as coisas</option>
+            <option>Mártir — sofre pelo bem maior</option>
+            <option>Monstro — você é maldito, aja como tal</option>
+            <option>Penitente — a não-vida é uma maldição</option>
+            <option>Rebelde — não segue as regras de ninguém</option>
+            <option>Sobrevivente — nada pode te manter no chão</option>
+            <option>Solitário — faz seu próprio caminho</option>
+            <option>Visionário — algo existe além de tudo isso</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Comportamento (máscara)</label>
+          <select id="charBehavior">
+            <option value="">— Selecione —</option>
+            <option>Arquiteto</option>
+            <option>Autocrata</option>
+            <option>Bon Vivant</option>
+            <option>Caçador de Emoções</option>
+            <option>Conformista</option>
+            <option>Diretor</option>
+            <option>Fanático</option>
+            <option>Galante</option>
+            <option>Idealista</option>
+            <option>Juiz</option>
+            <option>Malandro</option>
+            <option>Mártir</option>
+            <option>Penitente</option>
+            <option>Rebelde</option>
+            <option>Solitário</option>
+            <option>Visionário</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:0.5rem">Escolha seu Clã</div>
+      <div class="clan-grid" id="clanGrid"></div>
+      <div class="clan-detail" id="clanDetail"></div>
+
+      <div class="field">
+        <label>História de fundo (opcional)</label>
+        <textarea id="charHistory" placeholder="Quem era seu personagem em vida? Como foi Abraçado? O que o motiva agora?"></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="goStep(2)">Próximo: Atributos →</button>
+      </div>
+    </div>
+
+    <!-- ─── PASSO 2: ATRIBUTOS ─── -->
+    <div class="section" id="step2">
+      <div class="section-title">Passo 2 — Selecione os Atributos</div>
+      <div class="helper-tip">
+        Primeiro, defina a <strong>prioridade</strong> das 3 categorias.
+        Depois distribua os pontos. Todos os atributos começam com 1 ponto automaticamente.
+      </div>
+
+      <div class="priority-row" id="attrPriority">
+        <div class="priority-box" onclick="setPriority('attr','physical',this)" id="ap-physical">
+          <span class="priority-label">Físico</span>
+          <span class="priority-pts" id="ap-pts-physical">?</span>
+          <span class="priority-type">Força · Destreza · Vigor</span>
+        </div>
+        <div class="priority-box" onclick="setPriority('attr','social',this)" id="ap-social">
+          <span class="priority-label">Social</span>
+          <span class="priority-pts" id="ap-pts-social">?</span>
+          <span class="priority-type">Carisma · Manipulação · Aparência</span>
+        </div>
+        <div class="priority-box" onclick="setPriority('attr','mental',this)" id="ap-mental">
+          <span class="priority-label">Mental</span>
+          <span class="priority-pts" id="ap-pts-mental">?</span>
+          <span class="priority-type">Percepção · Inteligência · Raciocínio</span>
+        </div>
+      </div>
+
+      <div class="attr-group">
+        <div class="attr-group-title">Físico <span class="attr-points-info" id="phys-info">pontos gastos: 0</span></div>
+        <div id="attrs-physical"></div>
+      </div>
+      <div class="attr-group">
+        <div class="attr-group-title">Social <span class="attr-points-info" id="soc-info">pontos gastos: 0</span></div>
+        <div id="attrs-social"></div>
+      </div>
+      <div class="attr-group">
+        <div class="attr-group-title">Mental <span class="attr-points-info" id="ment-info">pontos gastos: 0</span></div>
+        <div id="attrs-mental"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="goStep(1)">← Voltar</button>
+        <button class="btn btn-primary" onclick="goStep(3)">Próximo: Habilidades →</button>
+      </div>
+    </div>
+
+    <!-- ─── PASSO 3: HABILIDADES ─── -->
+    <div class="section" id="step3">
+      <div class="section-title">Passo 3 — Selecione as Habilidades</div>
+      <div class="helper-tip">
+        Habilidades <strong>não começam com pontos automáticos</strong>.
+        Nenhuma pode passar de 3 nesta fase. Priorize as categorias primeiro.
+      </div>
+
+      <div class="priority-row">
+        <div class="priority-box" onclick="setPriority('skill','talents',this)" id="sp-talents">
+          <span class="priority-label">Talentos</span>
+          <span class="priority-pts" id="sp-pts-talents">?</span>
+          <span class="priority-type">Intuitivos / inatos</span>
+        </div>
+        <div class="priority-box" onclick="setPriority('skill','pericias',this)" id="sp-pericias">
+          <span class="priority-label">Perícias</span>
+          <span class="priority-pts" id="sp-pts-pericias">?</span>
+          <span class="priority-type">Treinamento rigoroso</span>
+        </div>
+        <div class="priority-box" onclick="setPriority('skill','knowledge',this)" id="sp-knowledge">
+          <span class="priority-label">Conhecimentos</span>
+          <span class="priority-pts" id="sp-pts-knowledge">?</span>
+          <span class="priority-type">Aprendizado acadêmico</span>
+        </div>
+      </div>
+
+      <div class="attr-group">
+        <div class="attr-group-title">Talentos <span class="attr-points-info" id="tal-info">pontos gastos: 0</span></div>
+        <div id="skills-talents"></div>
+      </div>
+      <div class="attr-group">
+        <div class="attr-group-title">Perícias <span class="attr-points-info" id="per-info">pontos gastos: 0</span></div>
+        <div id="skills-pericias"></div>
+      </div>
+      <div class="attr-group">
+        <div class="attr-group-title">Conhecimentos <span class="attr-points-info" id="kno-info">pontos gastos: 0</span></div>
+        <div id="skills-knowledge"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="goStep(2)">← Voltar</button>
+        <button class="btn btn-primary" onclick="goStep(4)">Próximo: Vantagens →</button>
+      </div>
+    </div>
+
+    <!-- ─── PASSO 4: VANTAGENS ─── -->
+    <div class="section" id="step4">
+      <div class="section-title">Passo 4 — Selecione as Vantagens</div>
+      <div class="helper-tip">
+        Disciplinas do Clã são suas <strong>3 primeiras obrigatórias</strong> (1 ponto cada, grátis).
+        Você tem 5 pontos para Antecedentes e 7 para Virtudes (1 automático em cada virtude).
+      </div>
+
+      <div class="section-title" style="font-size:0.85rem;margin-top:0">Disciplinas (3 pontos — escolha 3 iniciais)</div>
+      <div class="disc-grid" id="discGrid"></div>
+
+      <div class="section-title" style="font-size:0.85rem;margin-top:1.5rem">Antecedentes (5 pontos)</div>
+      <div class="points-bar">
+        <span class="points-bar-label">Pontos disponíveis</span>
+        <span class="points-bar-count" id="bgPtsDisplay">5</span>
+      </div>
+      <div id="bgList"></div>
+
+      <div class="section-title" style="font-size:0.85rem;margin-top:1.5rem">Virtudes (7 pontos — 1 automático em cada)</div>
+      <div id="virtueList"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="goStep(3)">← Voltar</button>
+        <button class="btn btn-primary" onclick="goStep(5)">Próximo: Toques Finais →</button>
+      </div>
+    </div>
+
+    <!-- ─── PASSO 5: TOQUES FINAIS ─── -->
+    <div class="section" id="step5">
+      <div class="section-title">Passo 5 — Toques Finais</div>
+      <div class="helper-tip">
+        Valores derivados são calculados automaticamente.
+        Distribua os <strong>15 pontos bônus</strong> para personalizar seu personagem.
+      </div>
+
+      <div class="derived-grid" id="derivedStats"></div>
+
+      <div class="section-title" style="font-size:0.85rem">Pontos Bônus (15 pontos)</div>
+      <div class="points-bar">
+        <span class="points-bar-label">Pontos bônus restantes</span>
+        <span class="points-bar-count" id="bonusPtsDisplay">15</span>
+      </div>
+
+      <div class="helper-tip" style="margin-bottom:1rem">
+        <strong>Custo:</strong> Atributos = 5pts · Habilidades = 2pts · Disciplinas = 7pts ·
+        Antecedentes = 1pt · Virtudes = 2pts · Humanidade = 2pts · Força de Vontade = 1pt
+      </div>
+
+      <div class="attr-group">
+        <div class="attr-group-title">Atributos Extras (custo: 5 pts)</div>
+        <div id="bonus-attrs"></div>
+      </div>
+      <div class="attr-group">
+        <div class="attr-group-title">Habilidades Extras (custo: 2 pts)</div>
+        <div id="bonus-skills"></div>
+      </div>
+
+      <div class="field">
+        <label>Qualidades e Defeitos (opcional — máx. 7 pts)</label>
+        <textarea id="charQualities" placeholder="Descreva qualidades e defeitos combinados com o Narrador..."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="goStep(4)">← Voltar</button>
+        <button class="btn btn-primary" onclick="goStep(6)">Ver Ficha Final →</button>
+      </div>
+    </div>
+
+    <!-- ─── PASSO 6: FICHA FINAL ─── -->
+    <div class="section print-section" id="step6">
+      <div class="section-title">Ficha de Personagem — Pronto!</div>
+      <div id="fichaFinal"></div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="goStep(5)">← Voltar</button>
+        <button class="btn btn-gold" onclick="window.print()">Imprimir Ficha</button>
+        <button class="btn btn-primary" onclick="saveChar()">Salvar (JSON)</button>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+
+  <!-- ═══════════════════════════════════════
+       SIDEBAR — ASSISTENTE IA
+  ═══════════════════════════════════════ -->
+  <div class="sidebar">
+    <div class="ai-header">
+      <h3>🧛 Assistente das Trevas</h3>
+      <p>Tire suas dúvidas sobre o jogo</p>
+    </div>
+
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-msg assistant">
+        <div class="msg-label">Assistente</div>
+        Bem-vindo ao criador de fichas de Vampiro: A Máscara! Estou aqui para responder suas dúvidas
+        sobre regras, Clãs, Disciplinas ou qualquer coisa do jogo. O que você quer saber?
+      </div>
+    </div>
+
+    <div class="ai-input-area">
+      <div class="quick-btns">
+        <button class="quick-btn" onclick="askQuick('Como funciona o sistema de dados?')">Como funcionam os dados?</button>
+        <button class="quick-btn" onclick="askQuick('O que é Humanidade?')">O que é Humanidade?</button>
+        <button class="quick-btn" onclick="askQuick('Qual Clã é mais fácil para iniciantes?')">Clã para iniciante?</button>
+        <button class="quick-btn" onclick="askQuick('Como funciona o frenesi?')">O que é frenesi?</button>
+        <button class="quick-btn" onclick="askQuick('O que são Disciplinas?')">O que são Disciplinas?</button>
+        <button class="quick-btn" onclick="askQuick('O que é a Camarilla?')">O que é Camarilla?</button>
+      </div>
+      <textarea
+        id="aiInput"
+        placeholder="Pergunte sobre regras, Clãs, Disciplinas..."
+        onkeydown="aiKeydown(event)"
+      ></textarea>
+      <div class="ai-send-row">
+        <span class="ai-hint">Enter + Shift para nova linha · Enter para enviar</span>
+        <button class="btn btn-primary ai-send-btn" onclick="sendAI()">Enviar</button>
+      </div>
+    </div>
+  </div><!-- /sidebar -->
+
+</div><!-- /app -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
